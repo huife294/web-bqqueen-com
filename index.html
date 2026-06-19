@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赏金女王 · 站点介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+      line-height: 1.7;
+      background: linear-gradient(145deg, #fde9cd 0%, #fbd4a8 35%, #f7c28e 70%, #eed0af 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.2rem;
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* 白色内容卡片 */
+    .card {
+      background: #fffffffa;
+      backdrop-filter: blur(2px);
+      border-radius: 40px 16px 40px 16px;
+      box-shadow: 0 18px 36px -12px rgba(140, 70, 20, 0.3), 0 6px 14px -6px rgba(100, 40, 0, 0.08);
+      padding: 2.8rem 2.4rem;
+      margin-bottom: 2.2rem;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 26px 42px -14px rgba(150, 70, 10, 0.3);
+    }
+
+    /* hero 区大卡片 */
+    .hero-card {
+      background: linear-gradient(105deg, #fef9f0 0%, #fff9ee 100%);
+      border-radius: 48px 20px 48px 20px;
+      padding: 3.4rem 2.8rem 3rem;
+      text-align: center;
+      margin-bottom: 2.4rem;
+      position: relative;
+      border-left: 6px solid #c8823f;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #522e14;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #b4692a, #d58f4e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: #674528;
+      max-width: 680px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .hero-footnote {
+      color: #826544;
+      font-size: 0.95rem;
+      border-top: 1px solid #eddac9;
+      padding-top: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    /* 通用标题 */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 550;
+      color: #3f2a16;
+      margin-bottom: 1.4rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 70%;
+      height: 3px;
+      background: #d7914e;
+      border-radius: 6px;
+    }
+
+    .content-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 1.8rem 0 0.4rem;
+    }
+
+    .grid-item {
+      flex: 1 1 220px;
+      background: #fcf5ed;
+      padding: 1.4rem 1.2rem;
+      border-radius: 28px 8px 28px 8px;
+      border-left: 3px solid #d08a4b;
+    }
+
+    .grid-item h3 {
+      font-size: 1.2rem;
+      font-weight: 550;
+      color: #4f321b;
+      margin-bottom: 0.5rem;
+    }
+
+    .grid-item p {
+      color: #3f2a18;
+      font-size: 0.96rem;
+    }
+
+    .text-link {
+      color: #965f2b;
+      font-weight: 550;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .text-link:hover {
+      color: #613d19;
+      border-bottom-color: #b56f2f;
+    }
+
+    .faq-block {
+      margin-top: 1.2rem;
+    }
+
+    .faq-item {
+      padding: 1rem 0.6rem;
+      border-bottom: 1px solid #eedccc;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #452d1a;
+      margin-bottom: 0.3rem;
+      font-size: 1.06rem;
+    }
+
+    .faq-a {
+      color: #3f2b1a;
+      line-height: 1.6;
+    }
+
+    .bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.6rem 2.6rem;
+      margin: 2rem 0 1.2rem;
+      padding: 0.2rem 0;
+    }
+
+    .bottom-item {
+      font-size: 1rem;
+      color: #4b351c;
+    }
+
+    .bottom-item a {
+      color: #5a3b1e;
+      text-decoration: none;
+      border-bottom: 1px dashed #b4875c;
+      transition: border 0.2s;
+    }
+
+    .bottom-item a:hover {
+      border-bottom-style: solid;
+      border-bottom-color: #7f542b;
+    }
+
+    .footnote {
+      text-align: center;
+      color: #7a5d3e;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1.5rem 0.8rem;
+      }
+      .card {
+        padding: 1.8rem 1.2rem;
+      }
+      .hero-card {
+        padding: 2.2rem 1.2rem;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .bottom-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- hero 区：站点身份与可信说明 -->
+    <div class="hero-card">
+      <h1 class="hero-title">邂逅 <span>赏金女王</span></h1>
+      <p class="hero-sub">一个以透明与实用为起点的内容站点，围绕玩家所关注的「赏金女王」话题，持续梳理可靠的参考信息。</p>
+      <div class="hero-footnote">
+        ✦ 站点定位：信息聚合 · 经验分享 · 理性参考 ✦
+      </div>
+    </div>
+
+    <!-- 优势区：可信与内容特色 -->
+    <div class="card">
+      <h2 class="section-title">为什么参考本站</h2>
+      <p style="margin-bottom: 0.8rem; color: #3d2a19;">我们不制造噱头，而是从公开社区、玩家反馈与长期观察中，筛选出有依据的内容。以下三个方面构成了站点的支撑点：</p>
+      <div class="content-grid">
+        <div class="grid-item">
+          <h3>📌 信息溯源</h3>
+          <p>每一篇介绍或攻略都会尽量标注来源或上下文，方便你反向验证，减少信息偏差。</p>
+        </div>
+        <div class="grid-item">
+          <h3>🛡️ 务实视角</h3>
+          <p>不谈不切实际的承诺，只展示真实存在的机制、规则与常见情形，帮助建立合理预期。</p>
+        </div>
+        <div class="grid-item">
+          <h3>📚 持续更新</h3>
+          <p>随着环境变化，页面内容会定期修订，避免遗留过时或错误的说法。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 说明区：站点介绍与切入角度 -->
+    <div class="card">
+      <h2 class="section-title">关于「赏金女王」站点</h2>
+      <p style="margin-bottom: 1rem; color: #3b2b1b;">
+        <a href="https://web-bqqueen.com" class="text-link">赏金女王</a> 是一个以内容整理和知识普及为主的独立页面集合。很多朋友在寻找相关话题时，会看到零散的说法，甚至被误导。因此我们尝试把零碎信息整合成结构化的介绍：从背景说明、功能特点到常见疑问，都以平实的语言呈现，不做过度渲染。
+      </p>
+      <p style="color: #3b2b1b;">
+        站内内容主要覆盖：概念扫盲、运作机制简述、用户经验摘要以及注意事项。如果你对某个细节有疑问，也可以通过站点提供的渠道进一步交流。我们的目标是让每一位浏览者都能获得清晰、不夸张的参考。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要：常见疑问片段 -->
+    <div class="card">
+      <h2 class="section-title">FAQ 摘要</h2>
+      <div class="faq-block">
+        <div class="faq-item">
+          <div class="faq-q">❓ 赏金女王到底是什么？</div>
+          <div class="faq-a">它代表一类娱乐活动主题，本网站围绕该主题提供介绍性说明与经验归纳，并非官方平台。所有内容仅供个人参考。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">❓ 站点的信息可靠吗？</div>
+          <div class="faq-a">我们尽量引用公开资料或多数玩家的共同经验，并标注可能存在的局限性。建议同时参考其他渠道多方核实。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">❓ 是否有新手引导内容？</div>
+          <div class="faq-a">有的。站点专门整理了入门角度的文章，从基础术语到常见场景均有涵盖，适合初次接触的人了解概况。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">❓ 内容多久更新一次？</div>
+          <div class="faq-a">根据话题活跃度，通常每季度做一次整体审校；遇到重要变动会及时补充说明。</div>
+        </div>
+      </div>
+      <p style="margin-top: 1.4rem; font-size: 0.95rem; color: #5f472e;">更多问题可以在网站内对应页面找到延伸讨论。</p>
+    </div>
+
+    <!-- 底部链接区：附加信息 -->
+    <div class="card" style="padding: 1.6rem 2rem;">
+      <div class="bottom-links">
+        <span class="bottom-item">📑 <a href="https://web-bqqueen.com">赏金女王</a> · 首页</span>
+        <span class="bottom-item">📖 内容归档</span>
+        <span class="bottom-item">📬 联系方式（站内）</span>
+        <span class="bottom-item">📄 关于本站</span>
+      </div>
+      <div class="footnote">
+        本页面为站点介绍页 · 所有表述基于公开信息整理 · 请理性阅读
+      </div>
+    </div>
+  </div>
+</body>
+</html>
